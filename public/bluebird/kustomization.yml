@@ -18,7 +18,7 @@ images:
   # Named for the image the chart renders. bluebird's release writes the tag
   # and the digest the release scanned (zimmertr/bluebird record 0280).
   - name: ghcr.io/zimmertr/bluebird
-    newTag: 0.143.52
-    digest: sha256:faa46ab4efe1b360009e6a7fda61e98f0889e7708574060573ecf663fee07e5e
+    newTag: 0.143.53
+    digest: sha256:a8dce982f8aee540ffc806471a37aa316e85233ebe5334c20c28c6c948c1d816
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
