@@ -11,5 +11,5 @@ generatorOptions:
 images:
   - name: zimmertr/mountaineers-activity-scraper
     newName: ghcr.io/zimmertr/mountaineers-activity-scraper
-    newTag: 0.14.31
-    digest: sha256:409b677946f28b7e5e8a6b99fcd1a98a62cc333578fb0666a1df66b7c87c741b
+    newTag: 0.14.32
+    digest: sha256:1adcdf6cc43575196b93e6fcccaeae8f2ee9f7421c0ba9b3d51d555d2887b231
