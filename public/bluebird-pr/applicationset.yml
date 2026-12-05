@@ -38,7 +38,7 @@ spec:
       source:
         repoURL: oci://ghcr.io/zimmertr/bluebird-helm
         chart: bluebird-helm
-        targetRevision: 0.19.108
+        targetRevision: 0.19.109
         helm:
           releaseName: "bluebird-pr-{{ .number }}"
           valuesObject:
