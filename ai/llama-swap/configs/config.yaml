@@ -110,7 +110,10 @@ models:
   # did nothing either, so each LoRA is its own model, applied to every request
   # by a startup --prompt tag. The tag's path is relative to --lora-model-dir and
   # leaves off the extension, so the env line names the file for the model
-  # downloader, which only fetches full /models/hf/ paths.
+  # downloader, which only fetches full /models/hf/ paths. --model-dir /models
+  # is there because every /models/hf/ path is a symlink into llama.cpp's cache
+  # beside it, and sd-server only reads a LoRA whose real path is inside a
+  # folder it was given.
   "z-image-turbo-pixel-art":
     checkEndpoint: /v1/models
     env:
@@ -121,6 +124,7 @@ models:
       --llm /models/hf/unsloth/Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q8_0.gguf
       --vae /models/hf/Comfy-Org/z_image_turbo/split_files/vae/ae.safetensors
       --lora-model-dir /models/hf
+      --model-dir /models
       --prompt "<lora:reverentelusarca/elusarca-pixel-art-style-lora-zimage-turbo/elusarca-pixel-art:1>"
       --diffusion-fa
       --cfg-scale 1.0
@@ -141,6 +145,7 @@ models:
       --llm /models/hf/unsloth/Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q8_0.gguf
       --vae /models/hf/Comfy-Org/z_image_turbo/split_files/vae/ae.safetensors
       --lora-model-dir /models/hf
+      --model-dir /models
       --prompt "<lora:zimmertr/trailhead-lora-zimage-turbo/trailhead-style:1>"
       --diffusion-fa
       --cfg-scale 1.0
