@@ -1,5 +1,7 @@
 # Kubernetes Manifests
 
+<img src="docs/images/icon.svg" alt="" width="96">
+
 * [Summary](#summary)
 * [Instructions](#instructions)
   * [Cloud Controller Manager](#cloud-controller-manager)
