@@ -16,6 +16,7 @@ This repo adds only its own rules, and each carries its reason in its `descripti
 - `ghcr.io/zimmertr/bluebird`, `ghcr.io/zimmertr/bluebird-helm`, `ghcr.io/zimmertr/hevy-garmin-sync-helm`, `ghcr.io/zimmertr/personal-website` and `ghcr.io/zimmertr/mountaineers-activity-scraper` are off: those repos' releases write their tags here ([CICD.md](CICD.md#bump-prs-from-other-repos)).
 - `ghcr.io/ggml-org/llama.cpp` follows only its `light-b<build>` tags.
 - The `llama-swap` chart's releases count as minors. It bumps its major on every release (273.0.0 to 275.0.0), so each would otherwise wait for TJ.
+- The groundhog2k `postgres` chart never merges itself. It moves PostgreSQL's major inside a chart minor (1.6.10 took LiteLLM's database from 18 to 19), and a new major won't start on the old one's data, so a bump that changes the major needs [the upgrade steps](USAGE.md#upgrading-litellms-postgresql) first.
 - A regex manager reads `# renovate:` comments on workflow `env:` lines, such as `DIFF_PREVIEW_IMAGE`. A value may carry `@sha256:` and a digest, and Renovate moves both.
 - Folders matching `*/*.disabled/*` are ignored.
 - `prConcurrentLimit` and `prHourlyLimit` are `0`, so Renovate opens every update as soon as it is old enough.
