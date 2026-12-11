@@ -40,6 +40,12 @@
       "matchManagers": ["kustomize"],
       "matchDepNames": ["llama-swap"],
       "versioning": "regex:^(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+    },
+    {
+      "description": "The groundhog2k postgres chart moves PostgreSQL's major inside a chart minor (1.6.9 runs 18.7, 1.6.10 runs 19.0), and a new major won't start on the old one's data. So every chart bump waits for TJ, who runs docs/USAGE.md's pg_upgrade steps before merging one that changes the major.",
+      "matchManagers": ["kustomize"],
+      "matchDepNames": ["postgres"],
+      "automerge": false
     }
   ]
 }
