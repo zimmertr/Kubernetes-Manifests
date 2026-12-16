@@ -13,7 +13,7 @@ flowchart LR
 
 | Workflow | Check | What it does |
 |---|---|---|
-| `pr.yml` | `Validate manifests` | argocd-diff-preview renders the apps the PR touches with Argo CD, in a throwaway kind cluster on the runner, for both `main` and the PR, and posts the rendered diff as a sticky comment. A manifest Argo CD can't render fails it. Record: [0001](architectural-decision-records/0001-argo-cd-renders-every-pr.md) |
+| `pr.yml` | `Validate manifests` | argocd-diff-preview renders the apps the PR touches with Argo CD, in a throwaway kind cluster on the runner, for both `main` and the PR, and posts the rendered diff as a sticky comment. A manifest Argo CD can't render fails it. argocd-diff-preview's image and kind's node image come through `mirror.gcr.io`, Google's cache of Docker Hub, so a Docker Hub outage doesn't fail it (zimmertr/yggdrasil record 0070). The node image is the one the release's kind defaults to, and moves by hand when a bump moves kind. Record: [0001](architectural-decision-records/0001-argo-cd-renders-every-pr.md) |
 | `pr-title.yml` | `PR Title / PR Title` | zimmertr/yggdrasil's `pr-title` module: the title must be `type(scope): summary`. |
 | `lint.yml` | `Lint / actionlint`, `Lint / zizmor`, `Lint / semgrep`, `Lint / shellcheck`, `Lint / docs` | zimmertr/yggdrasil's `lint` module: actionlint and zizmor over the workflows, shellcheck over the scripts, and lychee and an em dash check over the Markdown. Semgrep's Dockerfile rule finds nothing to scan here. |
 

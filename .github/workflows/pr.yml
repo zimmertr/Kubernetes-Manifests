@@ -33,8 +33,16 @@ jobs:
       contents: read # read both branches
       pull-requests: write # post the diff as a sticky comment
     env:
-      # renovate: datasource=docker depName=dagandersen/argocd-diff-preview
+      # Both images come through mirror.gcr.io, Google's cache of Docker Hub,
+      # so a Docker Hub outage or rate limit doesn't fail the job
+      # (zimmertr/yggdrasil record 0070).
+      # renovate: datasource=docker depName=mirror.gcr.io/dagandersen/argocd-diff-preview
       DIFF_PREVIEW_IMAGE: v0.2.17@sha256:ea90848df29337b50d5058330210b38e39232360b78d9c60951fc92e454c6941
+      # The node image the kind inside that release (v0.31.0) defaults to,
+      # named here only to pull it from the mirror. Renovate doesn't move it:
+      # a kind release supports only the node images it lists, so it moves by
+      # hand when an argocd-diff-preview bump moves kind.
+      KIND_NODE_IMAGE: mirror.gcr.io/kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,11 +76,12 @@ jobs:
             -v "$PWD/output:/output" \
             -v "$PWD/argocd-config:/argocd-config" \
             -e TARGET_BRANCH -e REPO -e ARGOCD_CHART_VERSION \
+            -e KIND_OPTIONS="--image ${KIND_NODE_IMAGE}" \
             -e MAX_DIFF_LENGTH=60000 -e TIMEOUT=300 \
-            "dagandersen/argocd-diff-preview:${DIFF_PREVIEW_IMAGE}"
+            "mirror.gcr.io/dagandersen/argocd-diff-preview:${DIFF_PREVIEW_IMAGE}"
 
       - name: Post the diff
-        uses: zimmertr/yggdrasil/actions/sticky-comment@d631ec148cf6605e291fde149a643de02fbfcaa2 # v3.2.7
+        uses: zimmertr/yggdrasil/actions/sticky-comment@c9b81213e12659f7479cc3770a2ac52dce689c39 # v3.2.8
         with:
           header: argocd-diff-preview
           path: output/diff.md
