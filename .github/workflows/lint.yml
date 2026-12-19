@@ -18,6 +18,6 @@ permissions: {}
 jobs:
   lint:
     name: Lint
-    uses: zimmertr/yggdrasil/.github/workflows/lint.yml@308b9275a13fa1d71aae6f1c090056c1626e9260 # v3.3.0
+    uses: zimmertr/yggdrasil/.github/workflows/lint.yml@8f2bdb4b7f32902d079886095742654626da716e # v3.3.1
     permissions:
       contents: read
