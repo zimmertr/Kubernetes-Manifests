@@ -6,7 +6,7 @@ namespace: istio-gateway
 # https://istio.io/latest/news/releases/
 helmCharts:
   - name: gateway
-    repo: https://istio-release.storage.googleapis.com/charts
+    repo: https://blob.istio.io/istio-release/charts
     version: 1.30.8 # https://artifacthub.io/packages/helm/istio-official/gateway
     releaseName: gateway
     namespace: istio-gateway

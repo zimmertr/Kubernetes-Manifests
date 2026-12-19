@@ -1,0 +1,8 @@
+# Shared by the cni and istiod charts. Their 1.30 releases still default to
+# registry.istio.io/release, which Istio turned off on 2026-12-16 along with
+# its Google-hosted chart repository; 1.31 and later publish only to Docker
+# Hub. istiod also hands this registry to every injected sidecar and to the
+# gateway, whose image is "auto".
+# https://istio.io/latest/blog/2026/retirement-of-gcp/
+global:
+  hub: docker.io/istio

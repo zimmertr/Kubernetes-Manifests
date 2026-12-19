@@ -4,21 +4,24 @@ resources:
 # https://istio.io/latest/news/releases/
 helmCharts:
   - name: base
-    repo: https://istio-release.storage.googleapis.com/charts
+    repo: https://blob.istio.io/istio-release/charts
     version: 1.30.8 # https://artifacthub.io/packages/helm/istio-official/base
     releaseName: istio-base
     namespace: istio-system
     includeCRDs: true
   - name: cni
-    repo: https://istio-release.storage.googleapis.com/charts
+    repo: https://blob.istio.io/istio-release/charts
     version: 1.30.8 # https://artifacthub.io/packages/helm/istio-official/cni
     releaseName: istio-cni
     namespace: istio-system
+    valuesFile: values-hub.yml
     includeCRDs: true
   - name: istiod
-    repo: https://istio-release.storage.googleapis.com/charts
+    repo: https://blob.istio.io/istio-release/charts
     version: 1.30.8 # https://artifacthub.io/packages/helm/istio-official/istiod
     releaseName: istiod
     namespace: istio-system
     valuesFile: values-discovery.yml
+    additionalValuesFiles:
+      - values-hub.yml
     includeCRDs: true
