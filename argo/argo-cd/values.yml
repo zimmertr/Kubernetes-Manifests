@@ -2,6 +2,11 @@ configs:
   cm:
     kustomize.buildOptions: "--enable-helm"
     users.anonymous.enabled: "false"
+  params:
+    # No login screen: every UI and API request is treated as admin. Anyone
+    # who can reach the LoadBalancer IP below has full control of Argo CD.
+    # The local admin account stays enabled (chart default) for the CLI.
+    server.disable.auth: true
 
 crds:
   install: true
