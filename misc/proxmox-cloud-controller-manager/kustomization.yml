@@ -1,7 +1,7 @@
 helmCharts:
   - name: proxmox-cloud-controller-manager
     repo: oci://ghcr.io/sergelogvinov/charts
-    version: 0.2.32 # https://github.com/sergelogvinov/proxmox-cloud-controller-manager/releases
+    version: 0.2.33 # https://github.com/sergelogvinov/proxmox-cloud-controller-manager/releases
     releaseName: proxmox-cloud-controller-manager
     # The CCM's controllers authenticate as ServiceAccounts it creates in
     # kube-system, whatever its own namespace, and the chart only grants its
