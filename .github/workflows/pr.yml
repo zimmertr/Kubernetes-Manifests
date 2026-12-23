@@ -37,7 +37,7 @@ jobs:
       # so a Docker Hub outage or rate limit doesn't fail the job
       # (zimmertr/yggdrasil record 0070).
       # renovate: datasource=docker depName=mirror.gcr.io/dagandersen/argocd-diff-preview
-      DIFF_PREVIEW_IMAGE: v0.2.17@sha256:ea90848df29337b50d5058330210b38e39232360b78d9c60951fc92e454c6941
+      DIFF_PREVIEW_IMAGE: v0.2.18@sha256:8121606a333bc5de9a8d981222f7035f946e970079417ea48bc304d1e94ec332
       # The node image the kind inside that release (v0.31.0) defaults to,
       # named here only to pull it from the mirror. Renovate doesn't move it:
       # a kind release supports only the node images it lists, so it moves by
