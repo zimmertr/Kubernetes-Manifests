@@ -1,6 +1,19 @@
 deploymentStrategy:
   type: Recreate
 
+# The image runs as root by default. 65534 is the user sonarr and rutorrent run
+# as, and the user earth's NFS export gives a client's root anyway.
+podSecurityContext:
+  fsGroup: 65534
+  # Only fix ownership when the volume's root is wrong, rather than walking the
+  # whole config and cache volumes on every start.
+  fsGroupChangePolicy: OnRootMismatch
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65534
+  runAsGroup: 65534
+
 persistence:
   config:
     enabled: true
