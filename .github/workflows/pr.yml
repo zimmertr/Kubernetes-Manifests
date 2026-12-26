@@ -81,7 +81,7 @@ jobs:
             "mirror.gcr.io/dagandersen/argocd-diff-preview:${DIFF_PREVIEW_IMAGE}"
 
       - name: Post the diff
-        uses: zimmertr/yggdrasil/actions/sticky-comment@e9dbb47e71928e1ba3cc6a5d869679d3db7b1d62 # v3.3.4
+        uses: zimmertr/yggdrasil/actions/sticky-comment@6ee8b1987cbef11f2d86e6a777c063e085c45726 # v3.3.5
         with:
           header: argocd-diff-preview
           path: output/diff.md
